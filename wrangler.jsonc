@@ -1,0 +1,18 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "laurentius-brewing-mcp",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-09",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": false },
+  "keep_vars": true,
+  "secrets": {
+    "required": ["MCP_BEARER_TOKEN", "BREWFATHER_USER_ID", "BREWFATHER_API_KEY"]
+  },
+  "durable_objects": {
+    "bindings": [{ "name": "BREWFATHER_QUOTA", "class_name": "BrewfatherQuota" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["BrewfatherQuota"] }]
+  // For pricing, add a d1_databases entry binding BREWING_DB. See README.
+}
